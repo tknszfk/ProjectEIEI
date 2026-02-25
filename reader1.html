@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>อ่านการ์ตูน - MangaFF</title>
+    <link rel="stylesheet" href="style1.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- 🌙 ปุ่มโหมดกลางวัน/กลางคืน -->
+    <button id="toggleMode" class="mode-btn">🌙 โหมดกลางคืน</button>
+
+    <!-- 🔝 Header -->
+    <header>
+        <div class="logo" id="logo">📚 Commic FF</div>
+        <nav>
+            <a href="index.html">หน้าแรก</a>
+            <a href="#">มังงะทั้งหมด</a>
+            <a href="#">หมวดหมู่</a>
+        </nav>
+    </header>
+
+    <!-- 📖 ตัวอ่านการ์ตูน -->
+    <main class="reader-main">
+        <h1 id="comicTitle">กำลังโหลด...</h1>
+
+        <!-- ปุ่มควบคุมตอน (บน) -->
+        <div class="reader-controls top-controls">
+            <button id="prevChapter">← ตอนก่อนหน้า</button>
+            <select id="chapterSelect"></select>
+            <button id="nextChapter">ตอนถัดไป →</button>
+        </div>
+
+        <!-- รูปภาพตอน -->
+        <div class="reader-container"></div>
+
+        <!-- ปุ่มควบคุมตอน (ล่าง) -->
+        <div class="reader-controls bottom-controls">
+            <button id="prevChapterBottom">← ตอนก่อนหน้า</button>
+            <select id="chapterSelectBottom"></select>
+            <button id="nextChapterBottom">ตอนถัดไป →</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Comic FF | เว็บอ่านการ์ตูนออนไลน์</p>
+    </footer>
+
+    <!-- ปุ่มกลับขึ้นบนสุด -->
+    <button id="scrollTopBtn" title="กลับขึ้นบน">⬆</button>
+
+    <script src="reader1.js"></script>
+</body>
+
+</html>

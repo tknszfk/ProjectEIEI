@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดมังงะ - MangaFF</title>
+    <link rel="stylesheet" href="style1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- 🌙 ปุ่มโหมดกลางวัน/กลางคืน -->
+    <button id="toggleMode" class="mode-btn">🌙 โหมดกลางคืน</button>
+
+    <!-- 🔝 Header -->
+    <header>
+        <div class="logo" id="logo" style="cursor:pointer;">📚 Commic FF</div>
+        <nav>
+            <a href="index.html">หน้าแรก</a>
+            <a href="#">มังงะทั้งหมด</a>
+            <a href="#">หมวดหมู่</a>
+            <a href="#">ติดต่อ</a>
+        </nav>
+    </header>
+
+    <main class="detail-container">
+        <div class="detail-content">
+            <img id="comicCover" src="" alt="ปกมังงะ" class="comic-cover">
+            <div class="comic-info">
+                <h1 id="comicTitle">ชื่อเรื่อง</h1>
+                <p id="comicSynopsis">กำลังโหลดเรื่องย่อ...</p>
+
+                <div class="info-tags">
+                    <p><strong>Rating:</strong> ⭐ <span id="comicRating">-</span>/10</p>
+                    <p><strong>Status:</strong> <span id="comicStatus">-</span></p>
+                    <p><strong>Type:</strong> <span id="comicType">-</span></p>
+                </div>
+
+                <div id="comicGenres" class="genres"></div>
+
+                <div class="read-buttons">
+                    <button id="readFirst" class="read-btn"> อ่านตอนที่ 1</button>
+                    <button id="readLatest" class="read-btn"> อ่านตอนล่าสุด</button>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="margin-top:40px;">📚 รายการตอน</h2>
+        <div id="chapterList" class="chapter-list"></div>
+    </main>
+
+    <footer>
+        <p>© 2026 ComicReader | เว็บอ่านการ์ตูนออนไลน์</p>
+    </footer>
+
+    <script src="detail.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MangaFF - หน้าแรก</title>
+    <link rel="stylesheet" href="style1.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- 🌙 ปุ่มโหมดกลางคืน -->
+    <button id="toggleMode" class="mode-btn">🌙 โหมดกลางคืน</button>
+
+    <!-- 🏠 ส่วนหัว -->
+    <header>
+        <div class="logo" id="logo" style="cursor:pointer;">📚 Commic FF</div>
+        <nav>
+            <a href="#">หน้าแรก</a>
+            <a href="#">มังงะทั้งหมด</a>
+            <a href="#">หมวดหมู่</a>
+            <a href="#">ติดต่อ</a>
+        </nav>
+        <div class="search-box">
+            <input id="searchInput" type="text" placeholder="ค้นหาการ์ตูน..." />
+            <div id="search-suggestions"></div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+        <h1>อ่านการ์ตูนออนไลน์ฟรี</h1>
+        <p>อัปเดตตอนใหม่ทุกวัน ครบทุกแนว ✨</p>
+    </section>
+
+    <!-- ตอนอัปเดตล่าสุด -->
+    <section class="section">
+        <h2>🔥 ตอนอัปเดตล่าสุด</h2>
+        <div class="card-container" id="latestComics"></div>
+    </section>
+
+    <!-- ยอดนิยม -->
+    <section class="section">
+        <h2>⭐ ยอดนิยม</h2>
+        <div class="card-container" id="popularComics"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ComicReader | เว็บอ่านการ์ตูนออนไลน์</p>
+    </footer>
+
+    <!-- 🧩 JS ส่วนกลาง -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const toggleBtn = document.getElementById("toggleMode");
+            const logo = document.getElementById("logo");
+
+            // 🌗 โหมดกลางวัน/กลางคืน
+            const savedTheme = localStorage.getItem("theme");
+            if (savedTheme === "light") {
+                document.body.classList.add("light-mode");
+                toggleBtn.textContent = "🌙 โหมดกลางคืน";
+            } else {
+                toggleBtn.textContent = "☀️ โหมดกลางวัน";
+            }
+
+            toggleBtn.addEventListener("click", () => {
+                const isLight = document.body.classList.toggle("light-mode");
+                localStorage.setItem("theme", isLight ? "light" : "dark");
+                toggleBtn.textContent = isLight ? "🌙 โหมดกลางคืน" : "☀️ โหมดกลางวัน";
+            });
+
+            // 🏠 โลโก้กลับหน้าแรก
+            logo.addEventListener("click", () => {
+                if (window.location.pathname.includes("index.html") || window.location.pathname === "/") {
+                    window.location.reload();
+                } else {
+                    window.location.href = "index.html";
+                }
+            });
+        });
+    </script>
+
+    <!-- 📘 script.js รวมระบบค้นหา + การ์ตูน -->
+    <script src="script.js"></script>
+    <script src="detail.js"></script>
+    <script src="detail.html"></script>
+
+</body>
+
+</html>
